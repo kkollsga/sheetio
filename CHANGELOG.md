@@ -7,6 +7,22 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.3.10] - 2026-12-02
+
+### Changed
+
+- Updated Rust dependencies: `calamine` 0.36.1 → 0.38.0, `pyo3` 0.29.2 → 0.30.1,
+  `tokio` 1.53.1 → 1.54.1, `serde_json` 1.0.151 → 1.0.154, `indexmap` 2.14.1 → 2.14.2,
+  `anyhow` 1.0.104 → 1.0.105. No changes to the sheetio API.
+
+### Fixed
+
+- Reading fixes picked up from `calamine` 0.37–0.38: XLSX files whose workbook part
+  isn't named `xl/workbook.xml` now open; `_xHHHH_` string escapes (including
+  surrogate pairs) decode correctly; whole-number XLSB cells with a date format are
+  returned as dates instead of integers; legacy BIFF5 `.xls` multibyte strings decode
+  correctly; times that round up to midnight roll over to the next day.
+
 ## [0.3.9] - 2026-09-01
 
 ### Changed
